@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global News | For the stories below the headline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <span id="gmt-time">Loading Date & Time (GMT)...</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="/" class="logo">GLOBAL NEWS</a>
+                <span class="tagline">for the stories below the headline</span>
+            </div>
+            
+            <div class="header-actions">
+                <form class="search-form">
+                    <input type="search" placeholder="Search..." class="search-input">
+                    <button type="submit" class="search-button">🔍</button>
+                </form>
+                <button class="mailing-btn">Join Our Mailing List</button> 
+            </div>
+        </div>
+    </header>
+    
+    <div id="section-dropdown" class="section-dropdown-menu">
+        <nav class="container">
+            <ul>
+                <li><a href="#">Economy</a></li>
+                <li><a href="#">Mining</a></li>
+                <li><a href="#">Finance</a></li>
+                <li><a href="#">Tech</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="rolling-ticker-container">
+        <div class="container ticker-wrap">
+            
+            <button class="menu-toggle" aria-expanded="false" aria-controls="section-dropdown">☰</button>
+            
+            <div class="ticker-content">
+                <div class="ticker-item"><span class="ticker-label">S&P 500:</span> <span class="price up">+0.56%</span></div>
+                <div class="ticker-item"><span class="ticker-label">NASDAQ:</span> <span class="price up">+0.88%</span></div>
+                <div class="ticker-item"><span class="ticker-label">ASX 200:</span> <span class="price down">-0.12%</span></div>
+                <div class="ticker-item"><span class="ticker-label">BTC/USD:</span> <span class="price up">+1.15%</span></div>
+                <div class="ticker-item"><span class="ticker-label">GOLD:</span> <span class="price down">-0.05%</span></div>
+                <div class="ticker-item"><span class="ticker-label">OIL (WTI):</span> <span class="price up">+0.30%</span></div>
+                <div class="ticker-item"><span class="ticker-label">AUD/USD:</span> <span class="price down">-0.08%</span></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        
+        <section class="top-of-fold">
+            
+            <div class="flanking-stories-column">
+                
+                <article class="flanking-story story-card">
+                    <p class="section-label">FINANCE</p>
+                    <h3>Why Central Banks Are Changing Their Inflation Targets</h3>
+                    <figure class="story-image small-image">
+                        <img src="https://picsum.photos/400/250?random=1" alt="Chart showing inflation targets">
+                    </figure>
+                    <p class="dek-short">Experts debate whether the current economic pressures demand a permanent shift in policy.</p>
+                    <p class="byline">By **M. Chen**</p>
+                </article>
+
+                <article class="flanking-story story-card">
+                    <p class="section-label">TECH</p>
+                    <h3>The Ethics of AI in Creative Arts: A New Copyright Frontier</h3>
+                    <figure class="story-image small-image">
+                        <img src="https://picsum.photos/400/250?random=2" alt="An abstract image of code and creativity">
+                    </figure>
+                    <p class="dek-short">As generative models improve, artists and regulators clash over ownership and attribution.</p>
+                    <p class="byline">By **K. Patel**</p>
+                </article>
+                
+                <article class="flanking-story story-card">
+                    <p class="section-label">ECONOMY</p>
+                    <h3>Senator’s Resignation Triggers Immediate By-Election Scramble</h3>
+                    <p class="dek-short">The sudden departure of a key leader has set the stage for a tight, high-stakes political race in the capital.</p>
+                    <p class="byline">By **J. Smith**</p>
+                </article>
+            </div>
+
+            <article class="hero-story story-card">
+                <figure class="story-image hero-image">
+                    <img src="https://generative-ai.google.com/api/labs/images/d30bf65c-6e69-450f-a39c-501b1e967a5b" alt="Global climate summit with city skyline and data visuals">
+                </figure>
+                <div class="story-text">
+                    <p class="section-label">MINING</p>
+                    <h1>The Global Climate Deal: What Was Won, and What Was Left Behind</h1>
+                    <p class="dek">After three days of intense negotiations, the leaders reached a partial consensus, but critics say the path to 1.5°C remains unclear.</p>
+                    <p class="byline">By **Jane Doe** | **October 27, 2025**</p>
+                    <a href="#" class="read-more">Read Full Story →</a>
+                </div>
+            </article>
+
+            <div class="headlines-column newswire">
+                <h2 class="headlines-title">NEWSWIRE</h2>
+                
+                <article class="newswire-item">
+                    <span class="newswire-time">13:35 GMT:</span> <a href="#">**ECONOMY:** Prime Minister calls emergency meeting on trade deficit.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">13:10 GMT:</span> <a href="#">**FINANCE:** Oil prices surge past $90 after pipeline disruption.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">12:55 GMT:</span> <a href="#">**MINING:** New environmental treaty ratified by three more nations.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">12:40 GMT:</span> <a href="#">**TECH:** Local council votes down controversial new housing plan.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">12:15 GMT:</span> <a href="#">**ECONOMY:** Opposition leader faces scrutiny over campaign funding.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">11:50 GMT:</span> <a href="#">**FINANCE:** Central bank hints at further interest rate stability.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">11:30 GMT:</span> <a href="#">**TECH:** Cybersecurity firm reports massive data breach attempt.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">11:05 GMT:</span> <a href="#">**MINING:** Global arts exhibition opens in Tokyo, featuring digital media.</a>
+                </article>
+                <article class="newswire-item">
+                    <span class="newswire-time">10:45 GMT:</span> <a href="#">**ECONOMY:** Health minister proposes national strategy for vaccine distribution.</a>
+                </article>
+            </div>
+
+        </section>
+
+        <hr class="section-divider">
+        
+        <div class="main-grid">
+            <section class="news-grid">
+                <h2>Latest Updates</h2>
+                <article class="story-card small-feature">
+                    <p class="section-label">ECONOMY</p>
+                    <h3>Local Elections See Record Turnout Across Key Districts</h3>
+                    <p class="byline">By **J. Smith**</p>
+                </article>
+                <article class="story-card small-feature">
+                    <p class="section-label">TECH</p>
+                    <h3>The Comeback of Film Photography in the Digital Age</h3>
+                    <p class="byline">By **A. Lee**</p>
+                </article>
+                <article class="story-card small-feature">
+                    <p class="section-label">FINANCE</p>
+                    <h3>Tech Stocks Surge Amid Promising Quarterly Reports</h3>
+                    <p class="byline">By **R. Khan**</p>
+                </article>
+            </section>
+
+            <aside class="sidebar">
+                <div class="financial-widgets">
+                    <h2>📈 Market Movers</h2>
+                    <div class="widget-list">
+                        <div class="widget-item">
+                            <span class="symbol">AAPL</span>
+                            <span class="widget-price">$170.25</span>
+                            <span class="change up">+1.5%</span>
+                        </div>
+                        <div class="widget-item">
+                            <span class="symbol">BHP</span>
+                            <span class="widget-price">$45.10</span>
+                            <span class="change down">-0.3%</span>
+                        </div>
+                        <div class="widget-item">
+                            <span class="symbol">GLD</span>
+                            <span class="widget-price">$1,990.80</span>
+                            <span class="change up">+0.1%</span>
+                        </div>
+                        <div class="widget-item">
+                            <span class="symbol">TLSA</span>
+                            <span class="widget-price">$205.50</span>
+                            <span class="change down">-1.8%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="opinion-slot">
+                    <h2>Opinion</h2>
+                    <p class="opinion-title">The Unbearable Weight of Digital Communication</p>
+                    <p class="opinion-author">By **A. B. C. (Staff Writer)**</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

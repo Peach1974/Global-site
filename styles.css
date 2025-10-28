@@ -1,0 +1,598 @@
+/* GLOBAL NEWS MOCKUP CSS */
+
+:root {
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Helvetica Neue', Arial, sans-serif;
+    --color-primary: #000;
+    --color-secondary: #555;
+    --color-accent: #3A7FB9; 
+    --color-background: #fff;
+
+    /* CUSTOM COLORS */
+    --color-header-bg: #40E0D0; /* Turquoise/Light Teal for main header */
+    --color-topbar-bg: #008080; /* Teal for date/time bar */
+    --color-topbar-text: #fff; /* White text for contrast */
+    --color-ticker-bg: #f8f8f8; /* Light background for the rolling ticker */
+    
+    --padding-base: 1.5rem;
+}
+
+/* Base Reset & Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--padding-base);
+}
+
+h1, h2, h3, h4 { 
+    font-family: var(--font-serif);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* --- Top Bar Styling (Date/Time) --- */
+.top-bar {
+    background-color: var(--color-topbar-bg);
+    color: var(--color-topbar-text);
+    padding: 0.4rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-left: var(--padding-base);
+    padding-right: var(--padding-base);
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    position: sticky;
+    top: 0; 
+    z-index: 1000;
+    background: var(--color-header-bg); 
+    border-bottom: 1px solid #333;
+    padding: 1rem 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--padding-base);
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.1rem;
+    color: var(--color-primary); 
+    line-height: 1; 
+}
+
+.tagline {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    font-style: italic;
+    margin-top: 0.2rem;
+    line-height: 1;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center; 
+    gap: 1rem;
+}
+
+/* --- Search Bar & Buttons --- */
+.search-form {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #333; 
+    border-radius: 4px;
+    overflow: hidden;
+    height: 38px; 
+}
+
+.search-input {
+    padding: 0.3rem 0.6rem;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    width: 150px; 
+    height: 100%;
+}
+
+.search-input:focus {
+    outline: none;
+    background-color: #f0f0f0;
+}
+
+.search-button {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    height: 100%;
+}
+
+.mailing-btn {
+    background-color: var(--color-accent);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* --- Section Dropdown Menu --- */
+.section-dropdown-menu {
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    background: #f0f0f0;
+    border-bottom: 2px solid var(--color-primary); 
+    z-index: 999;
+    position: absolute; 
+    width: 100%;
+    /* Positioned just below the sticky header. Approx height is 67px. */
+    top: 67px; 
+}
+
+.section-dropdown-menu.active {
+    max-height: 200px; 
+}
+
+.section-dropdown-menu nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+    margin: 0;
+}
+
+.section-dropdown-menu nav ul li {
+    flex: 1;
+    min-width: 150px;
+}
+
+.section-dropdown-menu nav ul li a {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.5rem 0.2rem;
+    display: block;
+}
+
+/* --- Rolling Ticker Bar with Integrated Menu (TALLER STYLING) --- */
+.rolling-ticker-container {
+    background-color: var(--color-ticker-bg);
+    border-bottom: 1px solid #ddd;
+    position: relative;
+    z-index: 500;
+    
+    /* MODIFIED: Increased height for a taller bar */
+    max-height: 45px; 
+    opacity: 1;
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* Wrapper inside the container to hold both button and content */
+.ticker-wrap {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    /* This overflow hidden is critical to mask the scrolling ticker animation */
+    overflow: hidden; 
+}
+
+/* Hamburger Menu Toggle (STYLING FOR INSIDE THE TICKET BAR) */
+.menu-toggle { 
+    display: block; 
+    background: #fff;
+    color: var(--color-primary);
+    border: 1px solid #333;
+    /* MODIFIED: Increased vertical padding for a taller button */
+    padding: 0.5rem 0.6rem; 
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    margin-right: 1rem; /* Space between button and scrolling content */
+    flex-shrink: 0; /* Prevents button from being squeezed by the ticker */
+    z-index: 10;
+}
+
+/* Ticker Content area (Takes up remaining space and scrolls) */
+.ticker-content {
+    display: flex;
+    animation: scroll-ticker 30s linear infinite; 
+    white-space: nowrap;
+    /* Takes up all available space for the scrolling effect */
+    width: 100%; 
+}
+
+.ticker-item {
+    padding: 0 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    /* MODIFIED: Increased vertical padding to match the taller bar */
+    padding-top: 0.75rem; 
+    padding-bottom: 0.75rem;
+}
+
+/* Class added by JS when menu is open */
+.rolling-ticker-container.hidden {
+    max-height: 0;
+    opacity: 0;
+}
+
+.ticker-label {
+    font-weight: 600;
+    margin-right: 0.25rem;
+}
+
+.price.up {
+    color: green;
+}
+
+.price.down {
+    color: red;
+}
+
+@keyframes scroll-ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+}
+
+
+/* --- Content Components and Layouts (Unchanged) --- */
+
+.section-label {
+    font-family: var(--font-sans);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05rem;
+    margin-bottom: 0.25rem;
+}
+
+.byline {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.read-more {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    display: inline-block;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #eee;
+    margin: 2rem 0;
+}
+
+.top-of-fold {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; 
+    gap: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    align-items: start;
+}
+
+.flanking-stories-column {
+    grid-column: 1 / 2;
+}
+
+.flanking-story {
+    border-bottom: 1px solid #eee; 
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.flanking-story:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.small-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin: 0.5rem 0;
+}
+
+.flanking-story h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.dek-short {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.hero-story {
+    grid-column: 2 / 3;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-story h1 {
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.hero-story .dek {
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    margin-bottom: 1.5rem;
+}
+
+
+.headlines-column {
+    grid-column: 3 / 4;
+}
+
+.headlines-title {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.newswire-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px dotted #ccc; 
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.newswire-item:first-of-type {
+    padding-top: 0;
+}
+
+.newswire-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.newswire-time {
+    color: #888;
+    margin-right: 0.4rem;
+    white-space: nowrap; 
+}
+
+.newswire-item a {
+    font-family: var(--font-sans);
+    font-weight: 400;
+}
+
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr; 
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2rem;
+}
+
+.news-grid h2 {
+    grid-column: 1 / -1; 
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.small-feature h3 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.sidebar h2 {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.financial-widgets {
+    margin-bottom: 2rem;
+}
+
+.widget-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px dotted #eee;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+}
+
+.widget-item:last-child {
+    border-bottom: none;
+}
+
+.symbol {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.widget-price {
+    flex-grow: 1;
+    text-align: right;
+    padding-right: 0.5rem;
+}
+
+.change {
+    font-weight: 600;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.9rem;
+}
+
+.change.up {
+    color: #fff;
+    background-color: green;
+}
+
+.change.down {
+    color: #fff;
+    background-color: red;
+}
+
+.opinion-slot {
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+
+/* --- Responsive Design (Updated) --- */
+
+@media (max-width: 900px) {
+    /* Main Header actions */
+    .search-form { display: none; }
+    .mailing-btn { display: none; }
+    
+    .top-bar {
+        display: none;
+    }
+    
+    /* Keep rolling ticker hidden on smaller screens to save space */
+    .rolling-ticker-container {
+        display: none;
+    }
+    
+    /* Responsive layout logic remains */
+    .top-of-fold {
+        grid-template-columns: 1fr 1fr; 
+        gap: 2rem;
+    }
+    
+    .hero-story {
+        grid-column: 1 / -1; 
+        margin-bottom: 1.5rem;
+    }
+
+    .flanking-stories-column {
+        grid-column: 1 / 2;
+    }
+    
+    .headlines-column {
+        grid-column: 2 / 3;
+    }
+    
+    .flanking-story h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .top-of-fold {
+        grid-template-columns: 1fr; 
+    }
+    
+    .hero-story {
+        grid-column: auto;
+    }
+    
+    .flanking-stories-column {
+        border-top: 1px solid #eee;
+        padding-top: 1.5rem;
+    }
+
+    .headlines-column {
+        border-top: 1px solid #eee;
+        padding-top: 1.5rem;
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr 1fr; 
+    }
+}
+
+@media (max-width: 480px) {
+    .news-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .logo-container {
+        align-items: center;
+        width: 100%;
+    }
+    
+    .tagline {
+        text-align: center;
+    }
+}
